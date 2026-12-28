@@ -3773,6 +3773,7 @@ MCBTC|4|1|ICU (4/F)|ICU (4/F)|Clinical|Ward|ICU|
 MCBTC|4|2|4B Integrated Ward|4B|Clinical|Ward|O&VS|
 MCBTC|4|3|Dept of A&IC, CUHK|Dept of A&IC,CUHK|Clinical|Day/Special Area|CUHK|
 MCBTC|4|4|Dept of A&IC|Dept of A&IC|Clinical|Day/Special Area|OT|
+MCBTC|4|5|Peri-op Staff Changing|Peri-op Staff Changing|Clinical|Day/Special Area|OT|
 MCBTC|3|1|Blood Bank|Blood Bank|Neutral||Lab|
 MCBTC|3|2|Rapid Response Lab|Rapid Response Lab|Neutral||Lab|
 MCBTC|3|3|DSU|DSU|Clinical|Day/Special Area|OT|
@@ -3874,9 +3875,9 @@ HKLM|6|2|6K NICU/SCBU|6K|Clinical|Ward|PAED|
 HKLM|6|3|6L Paediatric Ward (SCBU)|6L|Clinical|Ward|PAED|
 HKLM|6|4|6M Paediatric Ward (PICU & HDU)|6M|Clinical|Ward|PAED|
 HKLM|5|1|5H Decanting Ward|5H Decanting Ward||||
-HKLM|5|2|5K OACC|5K OACC|Clinical|Day/Special Area|ORT|
-HKLM|5|3|5L MED Ward|5L|Clinical|Ward|M&T|
-HKLM|5|4|5M MED Ward|5M|Clinical|Ward|M&T|
+HKLM|5|3|5K OACC|5K OACC|Clinical|Day/Special Area|ORT|
+HKLM|5|4|5L MED Ward|5L|Clinical|Ward|M&T|
+HKLM|5|5|5M MED Ward|5M|Clinical|Ward|M&T|
 HKLM|4|1|4H Integrated Renal Care Centre|4H|Clinical|Day/Special Area|M&T|
 HKLM|4|2|4K Dept of PAED, O&G, Prenatal Genetics|4K|Clinical|Day/Special Area|PAED|
 HKLM|4|2|4K Dept of PAED, O&G, Prenatal Genetics|4K|Clinical|Day/Special Area|O&G|
@@ -4626,16 +4627,20 @@ const leftBuildingsData =[{"name": "MCBTC",
           "widthClass": "ward-c"},{"name": "OT (5/F)",
           "widthClass": "shared-facilities-width"}],
       "4":[{"name": "ICU (4/F)",
-          "widthClass": "ward-a"},{"name": "4B Integrated Ward",
-          "widthClass": "ward-b",
+          "widthClass": "w-100"},{"name": "4B Integrated Ward",
+          "widthClass": "w-100",
           "multiline": true,
           "lines":["4B Integrated",
             "Ward"]},{"name": "Dept of A&IC, CUHK",
-          "widthClass": "ward-c",
+          "widthClass": "w-80",
           "multiline": true,
           "lines":["Dept of",
             "A&IC, CUHK"]},{"name": "Dept of A&IC",
-          "widthClass": "shared-facilities-width"}],
+          "widthClass": "w-70"},{"name": "Peri-op Staff Changing",
+          "widthClass": "w-100",
+          "multiline": true,
+          "lines":["Peri-op",
+            "Staff Changing"]}],
       "3":[{"name": "Blood Bank",
           "widthClass": "ward-a"},{"name": "Rapid Response Lab",
           "widthClass": "ward-b",
@@ -4929,8 +4934,12 @@ const leftBuildingsData =[{"name": "MCBTC",
           "widthClass": "dtb-113",
           "multiline": true,
           "lines":["5H Decanting",
-            "Ward"]},{"name": "5K OACC",
-          "widthClass": "dtb-112",},{"name": "5L MED Ward",
+            "Ward"]},{"name": "5K 3D Printing",
+          "widthClass": "dtb-56",
+          "multiline": true,
+          "lines":["5K 3D",
+            "Printing"]},{"name": "5K OACC",
+          "widthClass": "dtb-56"},{"name": "5L MED Ward",
           "widthClass": "dtb-113"},{"name": "5M MED Ward",
           "widthClass": "dtb-112"}],
       "4":[{"name": "4H Integrated Renal Care Centre",
@@ -5359,7 +5368,7 @@ const rightTowerData ={"19":{"nwing":[{"name": "Plant",
         "lines":["Spiritual"]},{"name": "Cafe",
         "widthClass": "w-33",
         "multiline": true,
-        "lines":["Cafe"]},{"name": "Doctors Lounge",
+        "lines":["Cafe"]},{"name": "PWH Lounge",
         "widthClass": "w-34"},{"name": "Shared Facilities",
         "widthClass": "w-60",
         "multiline": true,
@@ -5533,7 +5542,7 @@ const linkedSpaces =[{"right":[{"floor": "19",
         "index": 0}],
     "left":[{"building": 2,
         "floor": "5",
-        "index": 2}]},{"right":[{"floor": "15",
+        "index": 3}]},{"right":[{"floor": "15",
         "wing": "swwing",
         "index": 0}],
     "left":[{"building": 0,
@@ -5543,7 +5552,7 @@ const linkedSpaces =[{"right":[{"floor": "19",
         "index": 0}],
     "left":[{"building": 2,
         "floor": "5",
-        "index": 3}]},{"right":[{"floor": "9",
+        "index": 4}]},{"right":[{"floor": "9",
         "wing": "swwing",
         "index": 0}],
     "left":[{"building": 0,
@@ -6158,17 +6167,17 @@ const linkedSpaces =[{"right":[{"floor": "19",
         "index": 2}],
     "left":[{"building": 2,
         "floor": "5",
-        "index": 1}]},{"right":[{"floor": "11",
-        "wing": "sewing",
-        "index": 0}],
-    "left":[{"building": 2,
-        "floor": "5",
         "index": 2}]},{"right":[{"floor": "11",
         "wing": "sewing",
         "index": 0}],
     "left":[{"building": 2,
         "floor": "5",
         "index": 3}]},{"right":[{"floor": "11",
+        "wing": "sewing",
+        "index": 0}],
+    "left":[{"building": 2,
+        "floor": "5",
+        "index": 4}]},{"right":[{"floor": "11",
         "wing": "sewing",
         "index": 0}],
     "left":[{"building": 0,
@@ -6229,11 +6238,6 @@ const linkedSpaces =[{"right":[{"floor": "19",
     "left":[{"building": 2,
         "floor": "2",
         "index": 9}]},{"right":[{"floor": "8",
-        "wing": "nwing",
-        "index": 6}],
-    "left":[{"building": 2,
-        "floor": "2",
-        "index": 11}]},{"right":[{"floor": "8",
         "wing": "nwing",
         "index": 3}],
     "left":[{"building": 2,
@@ -6443,7 +6447,22 @@ const linkedSpaces =[{"right":[{"floor": "19",
         "index": 1}],
     "left":[{"building": 0,
         "floor": "6",
-        "index": 0}]}];
+        "index": 0}]},{"right":[{"floor": "3",
+        "wing": "nwing",
+        "index": 1}],
+    "left":[{"building": 1,
+        "floor": "7",
+        "index": 0}]},{"right":[{"floor": "4",
+        "wing": "nwing",
+        "index": 3}],
+    "left":[{"building": 3,
+        "floor": "B01",
+        "index": 1}]},{"right":[{"floor": "6",
+        "wing": "nwing",
+        "index": 3}],
+    "left":[{"building": 0,
+        "floor": "4",
+        "index": 4}]}];
 
 // 時間線連結數據
 const timelineLinks ={'ipeb-week1':{left:[{building: 0, floor: '6', index: 0, name: 'PRIVATE WARD'},{building: 0, floor: '5', index: 1, name: 'BURNS CENTRE'},{building: 0, floor: '5', index: 2, name: 'SKIN BANK'},{building: 0, floor: '4', index: 1, name: '4B INTEGRATED WARD (Eye / ENT Head & Neck / Dental)'}],
@@ -7929,7 +7948,7 @@ function createEmptyDeptCatalog(){return{clinical:{}, nonClinical:{}};}function 
 70	8/F	IT & Data Centre	IT		N
 71	8/F	Spiritual	Spiritual		N
 72	8/F	Cafe			N
-73	8/F	Doctors Lounge	Doctors Lounge		N
+73	8/F	PWH Lounge	PWH Lounge		N
 74	8/F	Shared Facilities			N
 75	8/F	Generic Ward	SURG		C
 76	8/F	EM Ward	AED		C
@@ -9678,7 +9697,7 @@ function scheduleWardButtonNormalization(){const now = Date.now();
       grid.appendChild(allBtn);}sortedItems.forEach((item) =>{const btn = document.createElement('button');
       const labelText = getMenuItemLabel(item);
       btn.className = 'ward-btn ' + getThemeClass(buildingKey);
-      if (labelText === 'Doctors Lounge') btn.classList.add('ward-btn-force-single-line');
+      if (labelText === 'PWH Lounge') btn.classList.add('ward-btn-force-single-line');
       btn.textContent = labelText;
       btn.dataset.menuKey = getMenuItemKey(item, buildingKey);
       btn.onclick = () => handleDeptItemClick(buildingKey, item);
